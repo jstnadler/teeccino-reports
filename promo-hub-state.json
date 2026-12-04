@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T15:01:06.214460-07:00",
-  "generatedAtUTC": "2026-12-04T22:01:06.214460+00:00",
+  "generatedAt": "2026-12-04T15:03:53.178118-07:00",
+  "generatedAtUTC": "2026-12-04T22:03:53.178118+00:00",
   "staleWarnAfterSeconds": 86400,
   "composer": "compose_promo_hub.py v2 (card-per-promo)",
   "spec": "clawd-promosmith/docs/PROMO_PAGE_UNIFY_SPEC.md",
@@ -14,8 +14,8 @@
       "present": true,
       "error": null,
       "generatedAt": "2026-12-04T14:01:06-08:00",
-      "ageSeconds": 0,
-      "ageHuman": "0m ago",
+      "ageSeconds": 167,
+      "ageHuman": "2m ago",
       "stale": false,
       "thresholdSeconds": 2592000
     },
@@ -26,7 +26,7 @@
       "present": true,
       "error": null,
       "generatedAt": "2026-11-13T12:48:15-08:00",
-      "ageSeconds": 1818771,
+      "ageSeconds": 1818938,
       "ageHuman": "21d ago",
       "stale": false,
       "thresholdSeconds": 2592000
@@ -38,7 +38,7 @@
       "present": true,
       "error": null,
       "generatedAt": "2026-12-03T06:15:05-08:00",
-      "ageSeconds": 114361,
+      "ageSeconds": 114528,
       "ageHuman": "1d ago",
       "stale": true,
       "thresholdSeconds": 86400,
@@ -51,7 +51,7 @@
       "present": true,
       "error": null,
       "generatedAt": "2026-12-03T09:19:43-08:00",
-      "ageSeconds": 103283,
+      "ageSeconds": 103450,
       "ageHuman": "1d ago",
       "stale": false,
       "thresholdSeconds": 172800
@@ -1012,7 +1012,7 @@
       "month": "2026-12",
       "tier": "MAJOR",
       "lifecycle": "DECLARED",
-      "lifecycleReason": "record exists and starts 2026-12-11, but preflight is not-run -- ARMED requires preflight PASS (spec 7.4b)",
+      "lifecycleReason": "record exists and starts 2026-12-11, but preflight is FAIL -- ARMED requires preflight PASS (spec 7.4b)",
       "approvalStatus": null,
       "order": 4,
       "daysLabel": "in 7 days",
@@ -1510,11 +1510,76 @@
       },
       "gates": {
         "preflight": {
-          "result": "not-run",
-          "exitCode": null,
-          "ranAt": null,
-          "checks": [],
-          "failingOwners": []
+          "result": "FAIL",
+          "exitCode": 1,
+          "ranAt": "2026-12-04T14:03:10.750190-08:00",
+          "ranAtAge": "0m ago",
+          "checks": [
+            {
+              "check": "window: preflight phase matches the clock",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "promo is UPCOMING; startsAt 2026-12-11 endsAt 2026-12-17"
+            },
+            {
+              "check": "record: declared scope 'full'",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "1 of 21 surfaces out of scope, not judged: Organic social posts"
+            },
+            {
+              "check": "record: every surface has an owner (RULING 3)",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "20 surfaces, all owned"
+            },
+            {
+              "check": "record: no surface owned by committee (RULING 3)",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "every surface has exactly one owner"
+            },
+            {
+              "check": "record: teardown declared for every required surface (RULING 4)",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "all required teardowns have an explicit target"
+            },
+            {
+              "check": "questions: no blocking question unresolved",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "0 open non-blocking, 0 resolved"
+            },
+            {
+              "check": "record: rates stated (RULING 5)",
+              "owner": "promosmith",
+              "status": "PASS",
+              "detail": "discount=19 fsd=11"
+            },
+            {
+              "check": "scheduled jobs: safe action shape",
+              "owner": "shopkeeper",
+              "status": "FAIL",
+              "detail": "Repairing the quoting would ARM a stale sitewide write (RULING 6). (+3 more)"
+            },
+            {
+              "check": "scheduled jobs: all fire (rc=0, not just Ready) [scope: MACHINE-WIDE, none declared]",
+              "owner": "agentsmith",
+              "status": "FAIL",
+              "detail": "[taskhealth] 2026-12-04T22:03:08+00:00  tasks=288 unhealthy=109 info=9 (+113 more)"
+            },
+            {
+              "check": "gift: declared, built and giftable",
+              "owner": "shopkeeper",
+              "status": "FAIL",
+              "detail": "GIFT: BLOCKED -- 1 of 7 checks failed"
+            }
+          ],
+          "failingOwners": [
+            "agentsmith",
+            "shopkeeper"
+          ]
         },
         "launch": {
           "result": "not-run",
@@ -1604,7 +1669,7 @@
         {
           "severity": "important",
           "code": "preflight-not-passed",
-          "text": "Held at DECLARED rather than ARMED: the preflight gate is not-run. ARMED means the promo is proven ready to fire, so it is not awarded on a failing gate (spec 7.4b)."
+          "text": "Held at DECLARED rather than ARMED: the preflight gate is FAIL. ARMED means the promo is proven ready to fire, so it is not awarded on a failing gate (spec 7.4b)."
         }
       ],
       "provenance": [
@@ -1631,7 +1696,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -1899,7 +1964,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -2165,7 +2230,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -2436,7 +2501,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -2704,7 +2769,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -2972,7 +3037,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -3240,7 +3305,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -3508,7 +3573,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -3771,7 +3836,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -4039,7 +4104,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -4302,7 +4367,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -4570,7 +4635,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -4836,7 +4901,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -5104,7 +5169,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -5372,7 +5437,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -5640,7 +5705,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -5906,7 +5971,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -6169,7 +6234,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -6437,7 +6502,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -6705,7 +6770,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -6971,7 +7036,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -7234,7 +7299,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -7502,7 +7567,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -7774,7 +7839,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -8076,7 +8141,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -9596,7 +9661,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -10362,7 +10427,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -11371,7 +11436,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -12168,7 +12233,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -13120,7 +13185,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -14617,7 +14682,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -15589,7 +15654,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -16472,7 +16537,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
@@ -17160,7 +17225,7 @@
           "source": "promo-hub-calendar.json",
           "present": true,
           "generatedAt": "2026-12-04T14:01:06-08:00",
-          "ageHuman": "0m ago",
+          "ageHuman": "2m ago",
           "stale": false,
           "owner": "shopkeeper"
         },
