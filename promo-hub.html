@@ -385,6 +385,9 @@ summary::marker { color:#64748b; }
 .bar.cont-l{border-top-left-radius:0;border-bottom-left-radius:0}
 .bar.cont-r{border-top-right-radius:0;border-bottom-right-radius:0}
 .bar:hover{outline:1px solid rgba(226,232,240,.55)}
+/* Justin 2026-12-04: early-access day of a major in its own colour */
+.bar.ea{background:rgba(192,132,252,.95)!important;z-index:2}
+#calfull .fbar.ea{background:rgba(192,132,252,.95)!important;color:#1e0b36;z-index:2;font-size:10px}
 .barlane{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .callegend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0;font-size:11px;color:#64748b;align-items:center}
 .callegend .sw{display:inline-block;width:18px;height:8px;border-radius:3px;vertical-align:middle;margin-right:5px}
@@ -1932,6 +1935,11 @@ function openCalMonth(year, m, cards, trigger) {
         bars += '<div class="fbar state-' + sk + (minor ? ' minor' : '') +
           '" style="grid-column:' + c0 + '/' + c1 + ';grid-row:' + row + '" data-promo="' + esc(domId(s.c)) + '">' +
           (s.contL ? '\u2039 ' : '') + esc(s.c.name) + (s.contR ? ' \u203a' : '') + '</div>';
+        const eaY = (s.c.timeline || {}).earlyAccessMarker, eaD = eaY ? ymdToUTC(eaY) : null;
+        if (!minor && eaD != null && eaD >= wkStart && eaD <= wkEnd && eaD >= first && eaD <= monthEnd) {
+          const ec = Math.round((eaD - wkStart) / MS_DAY) + 1;
+          bars += '<div class="fbar ea state-' + sk + '" style="grid-column:' + ec + '/' + (ec + 1) + ';grid-row:' + row + '" data-promo="' + esc(domId(s.c)) + '" data-ea="1" title="Early access (SMS)">Early access</div>';
+        }
         boxes += '<div class="pbox state-' + sk + (minor ? ' minor' : '') + '" aria-hidden="true"' +
           ' data-box-promo="' + esc(domId(s.c)) + '" data-box-cols="' + c0 + '-' + (c1 - 1) +
           '" style="grid-column:' + c0 + '/' + c1 + ';grid-row:1/' + (row + 1) + ';--pbk:' + (row - 2) + '"></div>';
@@ -2302,6 +2310,12 @@ function renderCalendar(cards, yearArg) {
             esc((s.c.timeline || {}).startsAtDate || '?') + ' \u2192 ' +
             esc((s.c.timeline || {}).endsAtDate || '?') + ' (' + dd + 'd) \u2014 ' +
             esc(s.c.lifecycle) + '"></div>';
+          const eaY = (s.c.timeline || {}).earlyAccessMarker, eaD = eaY ? ymdToUTC(eaY) : null;
+          if (!minor && eaD != null && eaD >= wkStart && eaD <= wkEnd && eaD >= Date.UTC(year, m, 1) && eaD <= Date.UTC(year, m, dim)) {
+            const ec = Math.round((eaD - wkStart) / MS_DAY) + 1;
+            bars += '<div class="bar ea state-' + sk + '" style="grid-column:' + ec + '/' + (ec + 1) + ';grid-row:' + row + '"' +
+              ' data-promo="' + esc(domId(s.c)) + '" data-ea="1" title="Early access (SMS) — ' + esc(s.c.name) + ' — ' + esc(eaY) + '"></div>';
+          }
         });
       }
       // SPEC 8.18: one grid per week -- see openCalMonth for the row/box model.
@@ -2336,7 +2350,8 @@ function renderCalendar(cards, yearArg) {
     '<span><span class="sw" style="background:rgba(96,165,250,.45)"></span>declared / closed</span>' +
     '<span><span class="sw" style="background:rgba(248,113,113,.75)"></span>ended \u2014 teardown open</span>' +
     '<span><span class="sw" style="background:rgba(251,191,36,.70)"></span>ran unrecorded</span>' +
-    '<span><span class="sw minor" style="border-color:rgba(96,165,250,.65)"></span>minor (outlined, half height)</span>';
+    '<span><span class="sw minor" style="border-color:rgba(96,165,250,.65)"></span>minor (outlined, half height)</span>' +
+    '<span><span class="sw" style="background:rgba(192,132,252,.95)"></span>early access day (SMS)</span>';
 
   // spec 8.4: not-placeable promos are LISTED, never silently dropped
   const np = document.getElementById('calnoplace');
