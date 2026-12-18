@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Caffeine Reset Sign-ups — Teeccino</title>
+<style>
+  :root{--bg0:#1a1a2e;--bg1:#16213e;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.09);
+    --gold:#D4A843;--text:#ffffff;--text2:#cbd5e1;--muted:#94a3b8;--dim:#64748b;--grid:rgba(255,255,255,0.07);
+    --bar:#3987e5;--bar2:#5aa77a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+    background:linear-gradient(135deg,var(--bg0) 0%,var(--bg1) 100%);min-height:100vh;color:var(--text);
+    padding:20px;padding-top:70px;font-size:14px;line-height:1.5}
+  .wrap{max-width:min(1400px,96vw);margin:0 auto}
+  .header{text-align:center;margin-bottom:22px}
+  .header h1{font-size:2.1em;font-weight:800;letter-spacing:-.5px;
+    background:linear-gradient(135deg,#D4A843,#F5D784,#D4A843);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .header .sub{color:var(--muted);margin-top:6px}
+  .header .updated{color:var(--dim);font-size:.8em;margin-top:4px}
+  .section-header{display:flex;align-items:center;gap:12px;margin:30px 0 14px;padding-bottom:8px;border-bottom:2px solid rgba(212,168,67,.2)}
+  .section-header h2{font-size:1.1em;font-weight:700;color:var(--gold);letter-spacing:.5px;text-transform:uppercase}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:12px;min-width:0}
+  .card:has(> table){overflow-x:auto}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .kpi .lab{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .kpi .val{font-size:26px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .cmp{font-size:12px;color:var(--dim)}
+  h3.ct{font-size:13px;margin-bottom:2px}
+  .cs{font-size:12px;color:var(--muted);margin-bottom:8px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  svg text{fill:var(--muted);font-size:11px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .dash{color:var(--dim)}
+  .note{font-size:12.5px;color:var(--text2);background:rgba(255,255,255,.03);border-left:3px solid var(--gold);border-radius:6px;padding:10px 14px;margin-top:10px}
+  .warn{border-left-color:#c98500}
+  .tip{position:fixed;pointer-events:none;background:#101828;border:1px solid var(--border);border-radius:6px;
+    padding:7px 10px;font-size:12px;opacity:0;transition:opacity .1s;z-index:50;font-variant-numeric:tabular-nums}
+  .fbar{height:22px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+  .frow{display:grid;grid-template-columns:minmax(150px,220px) 1fr 70px;gap:10px;align-items:center;margin:6px 0}
+  .frow .l{font-size:13px;color:var(--text2)} .frow .v{text-align:right;font-variant-numeric:tabular-nums}
+  details.fold summary{cursor:pointer;color:var(--muted);font-size:12.5px;margin-top:10px}
+  footer{margin-top:34px;font-size:11.5px;color:var(--dim);border-top:1px solid var(--border);padding-top:12px}
+  footer li{margin:3px 0 3px 16px}
+</style></head>
+<body>
+<div id="hub-nav"></div>
+<script>
+  fetch('/teeccino-reports/_partials/nav.html').then(function(r){if(!r.ok)throw r;return r.text();}).then(function(html){
+    var slot=document.getElementById('hub-nav'); slot.innerHTML=html;
+    document.body.classList.add('has-hub-nav');
+    slot.querySelectorAll('script').forEach(function(s){
+      var n=document.createElement('script');
+      if(s.src){n.src=s.src;}else{n.textContent=s.textContent;}
+      document.head.appendChild(n);
+    });
+  }).catch(function(){});
+</script>
+<div class="wrap">
+<div class="header">
+  <h1>21-Day Caffeine Reset</h1>
+  <div class="sub">Who is signing up for the free guide at teeccino.com/pages/caffeine-reset</div>
+  <div class="updated" id="upd"></div>
+</div>
+<div id="alerts"></div>
+<div class="kpis" id="kpis"></div>
+
+<div class="section-header"><h2>Sign-ups by day</h2></div>
+<div class="card"><h3 class="ct">New sign-ups per day</h3><div class="cs" id="daycs"></div><div id="daychart"></div></div>
+<div class="card"><h3 class="ct">Page views per day</h3><div class="cs">From Google Analytics. Google Analytics misses some visitors (people who decline cookies or block tracking), so treat this as a floor.</div><div id="viewchart"></div>
+<details class="fold"><summary>Show as a table</summary><table id="daytable" style="margin-top:8px"></table></details></div>
+
+<div class="section-header"><h2>From visit to sign-up</h2></div>
+<div class="grid2">
+  <div class="card"><h3 class="ct">Page funnel since launch</h3><div class="cs">Visits and clicks from Google Analytics; sign-ups from Klaviyo.</div><div id="funnel"></div><div id="rate" class="note"></div></div>
+  <div class="card"><h3 class="ct">Where page visits come from</h3><div class="cs">Google Analytics channel, page views since launch.</div><table id="chan"></table></div>
+</div>
+
+<div class="section-header"><h2>Who is signing up</h2></div>
+<div class="grid2">
+  <div class="card"><h3 class="ct">New vs. existing</h3><div class="cs">Matched to Klaviyo history and teeccino.com orders.</div><table id="who"></table></div>
+  <div class="card"><h3 class="ct">Chosen start date</h3><div class="cs">The date each person picked to begin their 21 days.</div><table id="starts"></table></div>
+  <div class="card"><h3 class="ct">Where they live</h3><div class="cs">Klaviyo's location estimate. Top U.S. states shown.</div><table id="geo"></table></div>
+  <div class="card"><h3 class="ct">Which form they used</h3><div class="cs">The page has a sign-up form at the top and at the bottom.</div><table id="forms"></table></div>
+</div>
+
+<footer><ul id="foot"></ul></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script id="payload" type="application/json">{"as_of":"2026-12-18 09:45","today":"2026-12-18","launch":"2026-12-15","kpi":{"signups":14,"in_list":14,"email_subscribed":14,"sms":4,"has_mobile":6,"new_contacts":2,"past_customers":6,"ordered_after":0,"orders_after":0,"revenue_after":0,"last7":14,"today":11},"days":[{"d":"2026-12-15","n":1,"sms":0,"views":13,"sessions":12,"today":false},{"d":"2026-12-16","n":2,"sms":0,"views":13,"sessions":10,"today":false},{"d":"2026-12-17","n":0,"sms":0,"views":3,"sessions":5,"today":false},{"d":"2026-12-18","n":11,"sms":4,"views":3,"sessions":3,"today":true}],"funnel":{"views":32,"sessions":30,"form_start":5,"generate_lead":3,"download_guide":2,"join_fb_group":1,"sess_complete":27,"su_complete":3,"through":"2026-12-17"},"channels":[{"c":"Organic Search","views":18,"sessions":14},{"c":"Direct","views":5,"sessions":6},{"c":"Organic Social","views":4,"sessions":4},{"c":"Email","views":3,"sessions":3},{"c":"Cross-network","views":2,"sessions":2},{"c":"Unassigned","views":0,"sessions":1}],"starts":[{"start":"2027-01-04","n":14,"sms":4}],"forms":[{"loc":"top","n":14}],"countries":[{"c":"United States","n":12},{"c":"Canada","n":1},{"c":"Unknown","n":1}],"states":[{"r":"Florida","n":3},{"r":"California","n":1},{"r":"Georgia","n":1},{"r":"Massachusetts","n":1},{"r":"Michigan","n":1},{"r":"Montana","n":1},{"r":"New York","n":1},{"r":"Ohio","n":1}],"pre_launch":1,"tests":0,"pulls":{"klaviyo":{"last_ok":"2026-12-18T17:43:27+00:00","latest_status":"ok"},"ga4":{"last_ok":"2026-12-18T17:43:41+00:00","latest_status":"ok"}}}</script>
+<script>
+const P=JSON.parse(document.getElementById('payload').textContent);
+const K=P.kpi, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
+const md=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const wd=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+document.getElementById('upd').textContent='Updated '+P.as_of+' PT · Live since '+md(P.launch)+', 2026';
+
+// alerts: a source that has not pulled cleanly is said out loud, never shown as zero
+const al=[];
+if(P.pulls.ga4.latest_status && !['ok','empty'].includes(P.pulls.ga4.latest_status))
+  al.push('Google Analytics could not be read on the latest update'+(P.pulls.ga4.last_ok?' (last good read '+P.pulls.ga4.last_ok.slice(0,10)+')':'')+'. Visit numbers may be out of date; sign-up counts are unaffected.');
+if(P.pulls.klaviyo.latest_status && !['ok','empty'].includes(P.pulls.klaviyo.latest_status))
+  al.push('Klaviyo could not be read on the latest update (last good read '+(P.pulls.klaviyo.last_ok||'never').slice(0,16)+'). Sign-up counts may be behind.');
+document.getElementById('alerts').innerHTML=al.map(a=>'<div class="note warn">'+esc(a)+'</div>').join('');
+
+const kp=[
+  ['Total sign-ups',fmt(K.signups),fmt(K.today)+' today · '+fmt(K.last7)+' in the last 7 days'],
+  ['Opted in to texts',fmt(K.sms),pct(K.sms,K.signups)+' of sign-ups checked the text box'],
+  ['New to Teeccino email',fmt(K.new_contacts),pct(K.new_contacts,K.signups)+' were not in Klaviyo before'],
+  ['Past customers',fmt(K.past_customers),pct(K.past_customers,K.signups)+' had ordered on teeccino.com before'],
+  ['Ordered since signing up',fmt(K.ordered_after),K.orders_after?fmt(K.orders_after)+' orders · '+money(K.revenue_after):'No orders yet'],
+];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="cmp">${k[2]}</div></div>`).join('');
+
+const tip=document.getElementById('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+
+function bars(el,key,color,label){
+  const D=P.days, W=900,H=200,ml=34,mb=26,mt=10, pw=W-ml-10, ph=H-mb-mt;
+  const vals=D.map(d=>d[key]); const known=vals.filter(v=>v!=null);
+  if(!known.length){document.getElementById(el).innerHTML='<div class="dash">Not available — Google Analytics has not been read successfully yet.</div>';return}
+  const mx=Math.max(4,...known); const step=Math.ceil(mx/4); const top=step*4;
+  const bw=pw/D.length, gap=Math.min(8,bw*.25);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} per day">`;
+  for(let i=0;i<=4;i++){const y=mt+ph-ph*i/4;s+=`<line x1="${ml}" x2="${W-10}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${ml-6}" y="${y+4}" text-anchor="end">${step*i}</text>`}
+  const every=Math.ceil(D.length/12);
+  D.forEach((d,i)=>{const x=ml+i*bw+gap/2, w=bw-gap, v=d[key];
+    if(v!=null&&v>0){const h=ph*v/top; s+=`<path d="M${x},${mt+ph} v${-(h-4)} q0,-4 4,-4 h${w-8} q4,0 4,4 v${h-4} z" fill="${color}" ${d.today?'fill-opacity=".55"':''}/>`;}
+    if(v===null) s+=`<text x="${x+w/2}" y="${mt+ph-4}" text-anchor="middle" fill="var(--dim)">—</text>`;
+    s+=`<rect x="${ml+i*bw}" y="${mt}" width="${bw}" height="${ph}" fill="transparent" data-i="${i}"/>`;
+    if(i%every===0) s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${md(d.d)}</text>`;});
+  s+='</svg>'; const host=document.getElementById(el); host.innerHTML=s;
+  host.querySelectorAll('rect[data-i]').forEach(r=>{r.addEventListener('mousemove',e=>{const d=D[+r.dataset.i];
+    showTip(e,`<b>${wd(d.d)}</b>${d.today?' (so far today)':''}<br>${label}: ${fmt(d[key])}`+(key==='n'?`<br>Opted in to texts: ${fmt(d.sms)}`:''))});r.addEventListener('mouseleave',hideTip)});
+}
+document.getElementById('daycs').textContent='From Klaviyo, by the Pacific-time day each person joined the Caffeine Reset list. Today\'s bar is lighter because the day is not over.';
+bars('daychart','n','var(--bar)','Sign-ups');
+bars('viewchart','views','var(--bar2)','Page views');
+document.getElementById('daytable').innerHTML='<tr><th>Day</th><th class="n">Sign-ups</th><th class="n">Opted in to texts</th><th class="n">Page views</th></tr>'+
+  P.days.slice().reverse().map(d=>`<tr><td>${wd(d.d)}${d.today?' <span class="dash">(so far)</span>':''}</td><td class="n">${fmt(d.n)}</td><td class="n">${fmt(d.sms)}</td><td class="n">${fmt(d.views)}</td></tr>`).join('');
+
+// funnel
+const F=P.funnel, fe=document.getElementById('funnel');
+if(!F){fe.innerHTML='<div class="dash">Not available — Google Analytics has not been read successfully yet.</div>';document.getElementById('rate').style.display='none'}
+else{
+  const rows=[['Page views',F.views],['Visits (sessions)',F.sessions],['Started the form',F.form_start],['Sign-ups (Klaviyo)',K.signups],['Downloaded the guide',F.download_guide],['Clicked to join the Facebook group',F.join_fb_group]];
+  const mx=Math.max(1,...rows.map(r=>r[1]||0));
+  fe.innerHTML=rows.map(r=>`<div class="frow"><div class="l">${r[0]}</div><div><div class="fbar" style="width:${100*(r[1]||0)/mx}%"></div></div><div class="v">${fmt(r[1])}</div></div>`).join('');
+  document.getElementById('rate').innerHTML=F.sess_complete?
+    `Through ${md(F.through)}: <b>${fmt(F.su_complete)}</b> sign-ups from <b>${fmt(F.sess_complete)}</b> visits to the page, about <b>${pct(F.su_complete,F.sess_complete)}</b>. Today is left out because Google Analytics counts visits a few hours late. The visit count is a floor, so the true rate is probably a little lower. Guide downloads and Facebook clicks are also undercounted, because the guide is mostly sent by email after sign-up.`
+    :'Not enough complete days yet to work out a sign-up rate.';
+  document.getElementById('chan').innerHTML='<tr><th>Channel</th><th class="n">Page views</th><th class="n">Visits</th></tr>'+
+    (P.channels.length?P.channels.map(c=>`<tr><td>${esc(c.c)}</td><td class="n">${fmt(c.views)}</td><td class="n">${fmt(c.sessions)}</td></tr>`).join(''):'<tr><td colspan="3" class="dash">No visits recorded yet.</td></tr>');
+}
+document.getElementById('who').innerHTML='<tr><th></th><th class="n">People</th><th class="n">Share</th></tr>'+
+  [['New to Teeccino email (not in Klaviyo before)',K.new_contacts],['Already on our email list or in Klaviyo',K.signups-K.new_contacts],
+   ['Had ordered on teeccino.com before',K.past_customers],['Gave a mobile number',K.has_mobile],['Checked the text opt-in box',K.sms],
+   ['Still subscribed to email',K.email_subscribed]].map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${pct(r[1],K.signups)}</td></tr>`).join('');
+document.getElementById('starts').innerHTML='<tr><th>Start date</th><th class="n">People</th><th class="n">Opted in to texts</th></tr>'+
+  P.starts.map(s=>`<tr><td>${/^\d{4}-/.test(s.start)?wd(s.start)+', '+s.start.slice(0,4):esc(s.start)}</td><td class="n">${fmt(s.n)}</td><td class="n">${fmt(s.sms)}</td></tr>`).join('');
+document.getElementById('geo').innerHTML='<tr><th>Country</th><th class="n">People</th></tr>'+P.countries.map(c=>`<tr><td>${esc(c.c)}</td><td class="n">${fmt(c.n)}</td></tr>`).join('')+
+  (P.states.length?'<tr><th>U.S. state</th><th class="n">People</th></tr>'+P.states.map(c=>`<tr><td>${esc(c.r)}</td><td class="n">${fmt(c.n)}</td></tr>`).join(''):'');
+document.getElementById('forms').innerHTML='<tr><th>Form</th><th class="n">People</th></tr>'+P.forms.map(f=>`<tr><td>${esc(f.loc==='top'?'Top of page':f.loc==='bottom'?'Bottom of page':f.loc)}</td><td class="n">${fmt(f.n)}</td></tr>`).join('');
+
+const foot=['Sign-ups come from the Klaviyo list “Caffeine Reset”, which both forms on the page add people to. Updated every morning.',
+  'Counted from launch day ('+md(P.launch)+'). '+(P.pre_launch?P.pre_launch+' earlier sign-up from preview testing before launch is not counted. ':'')+(P.tests?P.tests+' staff test sign-ups are not counted.':''),
+  'Someone who later leaves the list still counts as a sign-up.',
+  '“Past customers” and “Ordered since signing up” match the sign-up email to teeccino.com orders. Cancelled and wholesale orders are left out. Orders placed with a different email are not matched.',
+  'Page visits, form starts, guide downloads and Facebook clicks come from Google Analytics, which misses visitors who decline cookies or block tracking.',
+  'This page is public, so it shows counts only. No names, emails or phone numbers.'];
+document.getElementById('foot').innerHTML=foot.map(x=>'<li>'+esc(x)+'</li>').join('');
+</script>
+</body></html>
